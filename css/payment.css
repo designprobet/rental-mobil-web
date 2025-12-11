@@ -1,0 +1,627 @@
+/* ====== GLOBAL ====== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--poppins-font);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* Footer and navbar styles moved to common.css */
+
+.footer-box p {
+  color: #ddd;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.footer-box h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.footer-box p span {
+  font-weight: 600;
+  display: inline-block;
+  width: 40px;
+  color: #fff;
+}
+
+.footer-box a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  transition: 0.3s ease;
+}
+
+.footer-box a:hover {
+  color: #fff;
+}
+
+.social {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 15px;
+}
+
+.social a .bx {
+  font-size: 18px;
+  background: #360303;
+  color: #ffffff;
+  border-radius: 50%;
+  padding: 8px;
+  transition: all 0.3s ease;
+}
+
+.social a .bx:hover {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #bbb;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 40px;
+  padding-top: 15px;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 900px) {
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-content > .footer-box:last-child {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* Footer-specific logo */
+.footer .logo {
+  font-family: "Emblema One", cursive;
+  font-size: 2.4rem;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.tag {
+  font-size: 0.9rem;
+  font-weight: 300;
+  margin-top: 2px;
+  color: #d6c5c5;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.back {
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: 0.3s;
+}
+
+.back:hover {
+  opacity: 0.8;
+}
+
+/* ====== LAYOUT ====== */
+.layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.9fr;
+  gap: 1.5rem;
+  padding: 2rem;
+  flex-grow: 1;
+}
+
+/* ====== PANEL ====== */
+.panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 1.5rem 1.8rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.panel-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #360303;
+  border-left: 4px solid #360303;
+  padding-left: 10px;
+}
+
+/* ====== FORM ====== */
+.form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  margin-bottom: 0.9rem;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.form input,
+.form select,
+.form textarea {
+  margin-top: 4px;
+  border: 1.4px solid #ccc;
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  transition: 0.2s;
+  outline: none;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  border-color: #360303;
+  box-shadow: 0 0 0 2px rgba(54, 3, 3, 0.1);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.sep {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 1rem 0;
+}
+
+.file-preview {
+  font-size: 0.8rem;
+  color: #555;
+  margin-top: 4px;
+  background: #fafafa;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.mini-note {
+  font-size: 0.8rem;
+  background: #fff8f8;
+  color: #360303;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border-left: 4px solid #360303;
+  margin-top: 0.8rem;
+  line-height: 1.4;
+}
+
+/* ====== BUTTONS ====== */
+.btn {
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--poppins-font);
+}
+
+.btn.primary {
+  background: #360303;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid #360303;
+}
+
+.btn.primary:hover {
+  background: #4a0a0a;
+  border-color: #4a0a0a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(54, 3, 3, 0.3);
+}
+
+.btn.primary.outline {
+  background: transparent;
+  color: #360303;
+  border: 2px solid #360303;
+}
+
+.btn.primary.outline:hover {
+  background: #360303;
+  color: #fff;
+}
+
+/* Styling khusus untuk tombol konfirmasi pembayaran */
+.confirm-pay-btn,
+.confirm-final-btn,
+.detail-booking-btn {
+  background: #360303;
+  color: #fff;
+  padding: 0.7rem 1.3rem;
+  border: 2px solid #360303;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.confirm-pay-btn:hover,
+.confirm-final-btn:hover,
+.detail-booking-btn:hover {
+  background: #4a0a0a;
+  border-color: #4a0a0a;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(54, 3, 3, 0.35);
+}
+
+.btn.ghost {
+  background: #f2f2f2;
+  color: #360303;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid transparent;
+}
+
+.btn.ghost:hover {
+  background: #e7e7e7;
+  border-color: #ddd;
+}
+
+.btn.small {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+}
+
+.form-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* ====== SUMMARY CARD ====== */
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.summary-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 1rem;
+}
+
+.car-thumb img {
+  width: 110px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.car-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.car-category {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.car-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #360303;
+}
+
+.rating {
+  color: #f5c518;
+  font-size: 1rem;
+}
+
+.summary-body {
+  flex-grow: 1;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.summary-body .line {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.cost-break {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.summary-footer {
+  border-top: 1px solid #eee;
+  padding-top: 1rem;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total-label {
+  font-weight: 600;
+  color: #360303;
+}
+
+.total-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #360303;
+}
+
+/* ====== PAYMENT ====== */
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.payment-result {
+  background: #fafafa;
+  border: 2px solid #360303;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 15px;
+  animation: fadeIn 0.3s ease;
+}
+
+.payment-result h4 {
+  margin-top: 0;
+  color: #360303;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.result-title {
+  color: #360303;
+  font-weight: 600;
+  border-bottom: 2px solid #360303;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.pay-select select {
+  width: 100%;
+  margin: 5px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #360303;
+  font-family: var(--poppins-font);
+  font-size: 0.9rem;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pay-select select:focus {
+  outline: none;
+  border-color: #4a0a0a;
+  box-shadow: 0 0 0 3px rgba(54, 3, 3, 0.1);
+}
+
+.info-box {
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 10px;
+  border: 2px solid #360303;
+  line-height: 1.6;
+}
+
+.info-box strong {
+  color: #360303;
+}
+
+.divider {
+  border-top: 2px solid #360303;
+  margin: 12px 0;
+}
+
+.pay-instruction {
+  margin-top: 10px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.radio {
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.radio input {
+  accent-color: #360303;
+}
+
+.payment-box {
+  margin-top: 1rem;
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  border: 1px solid #eee;
+}
+
+.bank {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #eee;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+  transition: 0.2s;
+}
+
+.bank:hover {
+  background: #fafafa;
+}
+
+.bank-name {
+  font-weight: 600;
+  color: #360303;
+}
+
+.bank-acc {
+  font-size: 0.85rem;
+  color: #444;
+}
+
+.cash-box p {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.hidden {
+  display: none;
+}
+
+.pay-note {
+  font-size: 0.8rem;
+  margin-top: 1rem;
+  color: #555;
+  background: #fff8f8;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border-left: 3px solid #360303;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: 1.2rem;
+  }
+  .panel-center {
+    order: 3;
+  }
+  .panel-right {
+    order: 2;
+  }
+}
+
+/* ====== PROGRESS STEPPER ====== */
+.progress {
+  margin: 2rem auto;
+  margin-top: 120px;
+  padding-top: 0.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .progress {
+    margin-top: 90px;
+    padding-top: 0.4rem;
+  }
+}
+
+.progress-steps {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.step {
+  text-align: center;
+  position: relative;
+}
+
+.step-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  margin: 0 auto 6px;
+  transition: 0.3s;
+}
+
+.step.active .step-circle {
+  border-color: #360303;
+  background: #360303;
+  color: #fff;
+}
+
+.step.completed .step-circle {
+  background: #fff;
+  border-color: #360303;
+  color: #360303;
+}
+
+.step-title {
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.step-date {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* === BACK BUTTON === */
+.btn.back-btn {
+  background-color: #dfdfe3e6;
+  color: #360303;
+  border: 2px solid transparent;
+  padding: 10px 24px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.btn.back-btn:hover {
+  background-color: transparent;
+  border-color: #360303;
+  transform: translateX(-3px);
+}
