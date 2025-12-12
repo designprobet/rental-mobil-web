@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=Emblema+One&family=Poppins:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--poppins-font);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* TICKET CARD */
+.ticket-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+  /* reduced gap between progress and ticket container */
+  margin-top: 30px;
+}
+
+.ticket-card {
+  display: flex;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  max-width: 1000px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  animation: fadeInUp 0.8s ease;
+}
+
+/* Edge effect (ticket robek) */
+.ticket-edge {
+  width: 30px;
+  background: repeating-radial-gradient(circle at 15px, var(--bg) 0, var(--bg) 5px, transparent 6px, transparent 20px);
+  z-index: 2;
+}
+
+.ticket-edge.left {
+  position: absolute;
+  left: -15px;
+  top: 0;
+  bottom: 0;
+}
+
+.ticket-edge.right {
+  position: absolute;
+  right: -15px;
+  top: 0;
+  bottom: 0;
+}
+
+/* LEFT */
+.ticket-left {
+  flex: 2;
+  padding: 30px;
+  background: linear-gradient(180deg, #fff 0%, #fdf9f3 100%);
+}
+
+.car-name {
+  font-family: 'Emblema One', cursive;
+  color: var(--main-color);
+  font-size: 1.6rem;
+}
+
+.divider {
+  border-bottom: 1px dashed #ccc;
+  margin: 12px 0;
+}
+
+.info-line {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+
+.driver-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 10px 0;
+  object-fit: cover;
+}
+
+/* RIGHT */
+.ticket-right {
+  flex: 1;
+  background: var(--main-color);
+  color: #fff;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Invoice Image Preview */
+.invoice-image-preview {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f5f5f5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+#invoiceCanvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.invoice-preview {
+  width: 100%;
+  background: #fff;
+  color: #333;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.invoice-header {
+  text-align: center;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+
+.invoice-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #360303;
+}
+
+.invoice-header p {
+  margin: 5px 0 0 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.invoice-body {
+  font-size: 0.9rem;
+}
+
+.invoice-section {
+  margin-bottom: 12px;
+}
+
+.invoice-section p {
+  margin: 3px 0;
+  line-height: 1.4;
+}
+
+.invoice-section p:first-child {
+  font-weight: 600;
+  color: #360303;
+  font-size: 0.85rem;
+}
+
+.invoice-divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 12px 0;
+}
+
+.invoice-item {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  padding: 5px 0;
+}
+
+.invoice-item.invoice-total {
+  border-top: 2px solid #f0f0f0;
+  padding-top: 10px;
+  font-weight: 600;
+  color: #360303;
+}
+
+.btn {
+  background: white;
+  color: var(--main-color);
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 2px solid white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  background: transparent;
+  color: #fff;
+}
+
+.btn-primary {
+  background: white;
+  color: var(--main-color);
+}
+
+.btn-primary:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border-color: white;
+}
+
+.btn-secondary:hover {
+  background: white;
+  color: var(--main-color);
+}
+
+.reviews {
+  width: 100%;
+  margin: 15px 0;
+}
+
+.review {
+  background: #fff7f7;
+  color: var(--text-color);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.review:hover {
+  transform: translateY(-2px);
+}
+
+.review-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+.review-author {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 8px;
+}
+
+/* MODAL POPUP */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+  background: white;
+  border-radius: 20px;
+  padding: 30px 40px;
+  text-align: center;
+  width: 320px;
+  position: relative;
+  animation: zoomIn 0.4s ease;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 1.5rem;
+  color: var(--main-color);
+  cursor: pointer;
+}
+
+.barcode-pulse {
+  margin: 20px 0;
+  border-radius: 12px;
+  background: #fff7f7;
+  padding: 20px;
+  animation: pulse 2s infinite;
+}
+
+.barcode-img {
+  width: 100%;
+  height: 100px;
+  object-fit: contain;
+}
+
+/* COUNTDOWN */
+.countdown-box {
+  margin-top: 20px;
+  text-align: center;
+}
+
+#countdown {
+  font-family: 'Emblema One', cursive;
+  font-size: 1.8rem;
+  color: #fff;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(202,161,106,0.5); }
+  50% { box-shadow: 0 0 30px rgba(202,161,106,0.8); }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Footer styles moved to common.css *//* Progress stepper (booking flow) - duplicate of styles.css for booking-detail page */
+.progress {
+  /* tighter vertical spacing for booking-detail page; raised so it's below navbar */
+  padding: 0.6rem 0 0.4rem;
+  margin-top: 180px;
+}
+.progress .progress-steps {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 3.2rem;
+  align-items: center;
+  width: 100%;
+}
+.progress .progress-steps::before{
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 2px;
+  background: #e6e6e6;
+  z-index: 1;
+}
+.progress .step{
+  position: relative;
+  z-index: 2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  flex: 0 0 auto;
+  width: 170px;
+}
+.progress .step-circle{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#fff;
+  border:2px solid #ddd;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:#777;
+  font-size:0.95rem;
+}
+.progress .step-title{ font-size:0.92rem; color:#333; margin-top:8px; font-weight:600; }
+.progress .step-date{ font-size:0.8rem; color:#999; margin-top:6px; }
+.progress .step.active .step-circle{ background:var(--main-color); color:#fff; border-color:var(--main-color); box-shadow:0 6px 18px rgba(54,3,3,0.15); }
+.progress .step.completed .step-circle{ background:var(--main-color); color:#fff; border-color:var(--main-color); }
+
+@media (max-width:920px){
+  .progress .progress-steps{ gap:2.4rem; }
+  .progress .step{ width:150px; }
+  .progress .step-circle{ width:36px; height:36px; }
+  .progress .step-title{ font-size:0.9rem; }
+  .progress .step-date{ font-size:0.78rem; }
+}
+
+@media (max-width:720px){
+  .progress .progress-steps{ gap:1.4rem; }
+  .progress .step{ width:120px; }
+  .progress .step-circle{ width:32px; height:32px; font-size:0.85rem; }
+  .progress .step-title{ font-size:0.86rem; }
+  .progress .step-date{ font-size:0.72rem; }
+}
+
+@media (max-width:880px){
+  .progress { margin-top: 150px; padding-top: 0.5rem; }
+}
+
+@media (max-width:620px){
+  .progress { margin-top: 120px; padding-top: 0.4rem; }
+}
