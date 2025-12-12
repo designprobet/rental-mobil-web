@@ -1,0 +1,274 @@
+/**
+ * SOVEREIGN CAR RENTAL - Driver Selection Component Styles
+ * CSS untuk enhanced driver selection
+ */
+
+/* Driver Selection Section */
+#driver-selection-section {
+    margin-top: 25px;
+    padding: 25px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    border: 2px dashed #dee2e6;
+    transition: all 0.3s ease;
+}
+
+#driver-selection-section:hover {
+    border-color: #360303;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(54, 3, 3, 0.1);
+}
+
+/* Driver Card */
+.driver-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid #e9ecef;
+    position: relative;
+    overflow: hidden;
+}
+
+.driver-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-color: #360303;
+}
+
+.driver-card.selected {
+    border-color: #360303;
+    background: linear-gradient(135deg, #fff 0%, #ffe8e8 100%);
+    box-shadow: 0 8px 20px rgba(54, 3, 3, 0.2);
+}
+
+.driver-card-inner {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Driver Photo */
+.driver-photo-wrapper {
+    flex-shrink: 0;
+}
+
+.driver-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #360303;
+}
+
+.driver-photo-placeholder {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #adb5bd;
+    border: 3px solid #dee2e6;
+}
+
+/* Driver Info */
+.driver-info {
+    flex: 1;
+}
+
+.driver-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.driver-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.badge-expert {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: #000;
+}
+
+.badge-senior {
+    background: linear-gradient(135deg, #C0C0C0 0%, #808080 100%);
+    color: #fff;
+}
+
+.badge-exp {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: #fff;
+}
+
+.badge-junior {
+    background: linear-gradient(135deg, #2196F3 0%, #0b7dda 100%);
+    color: #fff;
+}
+
+/* Driver Stats */
+.driver-stats {
+    display: flex;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.stat-item i {
+    color: #360303;
+}
+
+/* Driver Rating */
+.driver-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.driver-rating i {
+    color: #ffc107;
+    font-size: 0.9rem;
+}
+
+.rating-value {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9rem;
+    margin-left: 5px;
+}
+
+/* Driver Check Icon */
+.driver-check {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.driver-card.selected .driver-check {
+    opacity: 1;
+}
+
+.driver-check i {
+    font-size: 1.5rem;
+    color: #360303;
+}
+
+/* Driver Confirmation */
+#driver-confirmation {
+    margin-top: 20px;
+    display: none;
+}
+
+#driver-confirmation .alert {
+    border-radius: 10px;
+    border: none;
+    font-size: 0.95rem;
+}
+
+/* Loading State */
+.driver-loading {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.driver-loading .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    border-width: 0.3rem;
+}
+
+/* Empty State */
+.driver-empty {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.driver-empty i {
+    font-size: 4rem;
+    color: #dee2e6;
+    margin-bottom: 15px;
+}
+
+.driver-empty h5 {
+    color: #6c757d;
+    margin-bottom: 10px;
+}
+
+.driver-empty p {
+    color: #adb5bd;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .driver-card-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .driver-stats {
+        justify-content: center;
+    }
+    
+    .driver-photo,
+    .driver-photo-placeholder {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.driver-card {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.driver-card:nth-child(1) { animation-delay: 0.1s; }
+.driver-card:nth-child(2) { animation-delay: 0.2s; }
+.driver-card:nth-child(3) { animation-delay: 0.3s; }
+.driver-card:nth-child(4) { animation-delay: 0.4s; }
+.driver-card:nth-child(5) { animation-delay: 0.5s; }
+.driver-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* Pulse effect for selected driver */
+.driver-card.selected {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 8px 20px rgba(54, 3, 3, 0.2);
+    }
+    50% {
+        box-shadow: 0 8px 25px rgba(54, 3, 3, 0.3);
+    }
+}
