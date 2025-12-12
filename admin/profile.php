@@ -1,8 +1,9 @@
 <?php
 session_start();
-require_once '../koneksi.php';
-require_once '../functions.php';
-require_once 'auth.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/admin_auth.php';
+
 
 require_admin_login();
 check_session_timeout();

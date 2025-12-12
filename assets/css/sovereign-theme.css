@@ -1,0 +1,506 @@
+/**
+ * ============================================================
+ * SOVEREIGN CAR RENTAL - UNIFIED THEME STYLESHEET
+ * ============================================================
+ * Central CSS file untuk memastikan UI consistency
+ * di seluruh sistem (Admin, User, Enhancement)
+ * 
+ * Author: Sovereign Development Team
+ * Version: 1.0
+ * Last Updated: December 2025
+ * ============================================================
+ */
+
+/* ============================================================
+   1. CSS VARIABLES - Color Palette & Spacing
+   ============================================================ */
+:root {
+  /* Primary Colors - SOVEREIGN Maroon */
+  --sovereign-primary: #360303;
+  --sovereign-primary-hover: #6a0b0b;
+  --sovereign-primary-light: #8a1010;
+  --sovereign-primary-lighter: #ffe8e8;
+  
+  /* Secondary Colors */
+  --sovereign-secondary: #f8f9fa;
+  --sovereign-dark: #333333;
+  --sovereign-light: #ffffff;
+  
+  /* Status Colors */
+  --status-success: #28a745;
+  --status-warning: #ffc107;
+  --status-danger: #dc3545;
+  --status-info: #17a2b8;
+  
+  /* Background Colors */
+  --bg-gradient-start: #f5f7fa;
+  --bg-gradient-end: #c3cfe2;
+  
+  /* Text Colors */
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  
+  /* Border Colors */
+  --border-color: #dee2e6;
+  --border-color-light: #e9ecef;
+  
+  /* Shadow */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+  --shadow-md: 0 5px 15px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+  
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 20px;
+  --spacing-lg: 30px;
+  --spacing-xl: 40px;
+  
+  /* Border Radius */
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 15px;
+  --radius-xl: 20px;
+  --radius-full: 50%;
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ============================================================
+   2. GLOBAL RESET & BASE STYLES
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-primary);
+  line-height: 1.6;
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  min-height: 100vh;
+}
+
+/* ============================================================
+   3. NAVBAR STYLING - Unified for All Pages
+   ============================================================ */
+.sovereign-navbar {
+  background-color: var(--sovereign-light);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: var(--transition-normal);
+}
+
+.navbar-brand.sovereign-logo {
+  font-family: 'Emblema One', cursive;
+  font-size: 1.8rem;
+  color: var(--sovereign-primary) !important;
+  font-weight: bold;
+  transition: var(--transition-fast);
+}
+
+.navbar-brand.sovereign-logo:hover {
+  color: var(--sovereign-primary-hover) !important;
+  transform: scale(1.05);
+}
+
+.nav-link.sovereign-nav-item {
+  color: var(--text-primary);
+  font-weight: 500;
+  padding: 8px 16px;
+  transition: var(--transition-fast);
+  border-radius: var(--radius-sm);
+}
+
+.nav-link.sovereign-nav-item:hover {
+  background-color: var(--sovereign-primary-lighter);
+  color: var(--sovereign-primary);
+}
+
+.nav-link.sovereign-nav-item.active {
+  background-color: var(--sovereign-primary);
+  color: var(--sovereign-light);
+}
+
+/* ============================================================
+   4. BUTTON STYLES - Unified Button Components
+   ============================================================ */
+.btn-sovereign {
+  background-color: var(--sovereign-primary);
+  color: var(--sovereign-light);
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: var(--transition-normal);
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-sovereign:hover {
+  background-color: var(--sovereign-primary-hover);
+  color: var(--sovereign-light);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(54, 3, 3, 0.3);
+}
+
+.btn-sovereign:active {
+  transform: translateY(0);
+}
+
+.btn-sovereign-outline {
+  background-color: transparent;
+  color: var(--sovereign-primary);
+  border: 2px solid var(--sovereign-primary);
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: var(--transition-normal);
+  cursor: pointer;
+}
+
+.btn-sovereign-outline:hover {
+  background-color: var(--sovereign-primary);
+  color: var(--sovereign-light);
+}
+
+.btn-sovereign-light {
+  background-color: var(--sovereign-primary-lighter);
+  color: var(--sovereign-primary);
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: var(--transition-normal);
+}
+
+.btn-sovereign-light:hover {
+  background-color: var(--sovereign-primary-light);
+  color: var(--sovereign-light);
+}
+
+/* Button Sizes */
+.btn-sovereign-sm {
+  padding: 8px 16px;
+  font-size: 0.875rem;
+}
+
+.btn-sovereign-lg {
+  padding: 16px 32px;
+  font-size: 1.125rem;
+}
+
+/* ============================================================
+   5. CARD/BOX STYLES - Unified Card Components
+   ============================================================ */
+.sovereign-card {
+  background: var(--sovereign-light);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-normal);
+  border: 1px solid var(--border-color-light);
+}
+
+.sovereign-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.sovereign-card-header {
+  background-color: var(--sovereign-primary);
+  color: var(--sovereign-light);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  font-weight: 600;
+  margin: calc(-1 * var(--spacing-lg)) calc(-1 * var(--spacing-lg)) var(--spacing-md);
+}
+
+.sovereign-card-bordered {
+  border-left: 4px solid var(--sovereign-primary);
+}
+
+.sovereign-card-shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.sovereign-card-shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ============================================================
+   6. STATUS BADGES - Unified Badge Components
+   ============================================================ */
+.sovereign-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-xl);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.sovereign-badge-success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.sovereign-badge-warning {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.sovereign-badge-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.sovereign-badge-info {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+.sovereign-badge-primary {
+  background-color: var(--sovereign-primary-lighter);
+  color: var(--sovereign-primary);
+}
+
+/* ============================================================
+   7. FORM STYLES - Unified Form Components
+   ============================================================ */
+.sovereign-form-control {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  transition: var(--transition-fast);
+}
+
+.sovereign-form-control:focus {
+  outline: none;
+  border-color: var(--sovereign-primary);
+  box-shadow: 0 0 0 0.2rem rgba(54, 3, 3, 0.25);
+}
+
+.sovereign-form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sovereign-form-group {
+  margin-bottom: var(--spacing-md);
+}
+
+/* ============================================================
+   8. TABLE STYLES - Unified Table Components
+   ============================================================ */
+.sovereign-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--sovereign-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.sovereign-table thead {
+  background-color: var(--sovereign-primary);
+  color: var(--sovereign-light);
+}
+
+.sovereign-table th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.sovereign-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--border-color-light);
+}
+
+.sovereign-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sovereign-table tr:hover {
+  background-color: var(--sovereign-secondary);
+}
+
+/* ============================================================
+   9. ALERT/NOTIFICATION STYLES
+   ============================================================ */
+.sovereign-alert {
+  padding: 15px 20px;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-md);
+  border-left: 4px solid;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sovereign-alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border-color: #28a745;
+}
+
+.sovereign-alert-warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border-color: #ffc107;
+}
+
+.sovereign-alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-color: #dc3545;
+}
+
+.sovereign-alert-info {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border-color: #17a2b8;
+}
+
+/* ============================================================
+   10. LOADING/SPINNER STYLES
+   ============================================================ */
+.sovereign-spinner {
+  border: 4px solid var(--border-color-light);
+  border-top: 4px solid var(--sovereign-primary);
+  border-radius: var(--radius-full);
+  width: 50px;
+  height: 50px;
+  animation: sovereign-spin 1s linear infinite;
+}
+
+@keyframes sovereign-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   11. UTILITY CLASSES
+   ============================================================ */
+.sovereign-text-center { text-align: center; }
+.sovereign-text-right { text-align: right; }
+.sovereign-text-left { text-align: left; }
+
+.sovereign-mt-1 { margin-top: var(--spacing-xs); }
+.sovereign-mt-2 { margin-top: var(--spacing-sm); }
+.sovereign-mt-3 { margin-top: var(--spacing-md); }
+.sovereign-mt-4 { margin-top: var(--spacing-lg); }
+
+.sovereign-mb-1 { margin-bottom: var(--spacing-xs); }
+.sovereign-mb-2 { margin-bottom: var(--spacing-sm); }
+.sovereign-mb-3 { margin-bottom: var(--spacing-md); }
+.sovereign-mb-4 { margin-bottom: var(--spacing-lg); }
+
+.sovereign-p-1 { padding: var(--spacing-xs); }
+.sovereign-p-2 { padding: var(--spacing-sm); }
+.sovereign-p-3 { padding: var(--spacing-md); }
+.sovereign-p-4 { padding: var(--spacing-lg); }
+
+.sovereign-shadow-sm { box-shadow: var(--shadow-sm); }
+.sovereign-shadow-md { box-shadow: var(--shadow-md); }
+.sovereign-shadow-lg { box-shadow: var(--shadow-lg); }
+
+.sovereign-rounded { border-radius: var(--radius-md); }
+.sovereign-rounded-lg { border-radius: var(--radius-lg); }
+.sovereign-rounded-full { border-radius: var(--radius-full); }
+
+/* ============================================================
+   12. RESPONSIVE UTILITIES
+   ============================================================ */
+@media (max-width: 768px) {
+  .sovereign-card {
+    padding: var(--spacing-md);
+  }
+  
+  .btn-sovereign,
+  .btn-sovereign-outline {
+    width: 100%;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .sovereign-table {
+    font-size: 0.875rem;
+  }
+  
+  .sovereign-table th,
+  .sovereign-table td {
+    padding: 10px;
+  }
+}
+
+/* ============================================================
+   13. ANIMATION CLASSES
+   ============================================================ */
+@keyframes sovereign-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sovereign-fade-in {
+  animation: sovereign-fadeIn 0.5s ease forwards;
+}
+
+@keyframes sovereign-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.sovereign-pulse {
+  animation: sovereign-pulse 2s infinite;
+}
+
+/* ============================================================
+   14. PRINT STYLES
+   ============================================================ */
+@media print {
+  .sovereign-navbar,
+  .btn-sovereign,
+  .sovereign-sidebar {
+    display: none !important;
+  }
+  
+  .sovereign-card {
+    box-shadow: none;
+    border: 1px solid var(--border-color);
+  }
+  
+  body {
+    background: white;
+  }
+}
+
+/* ============================================================
+   END OF SOVEREIGN THEME STYLESHEET
+   ============================================================ */

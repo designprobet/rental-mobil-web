@@ -1,7 +1,8 @@
 <?php
 session_start();
-require_once '../koneksi.php';
-require_once 'auth.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/admin_auth.php';
+
 
 // Jika sudah login, redirect ke dashboard
 if (is_admin_logged_in()) {

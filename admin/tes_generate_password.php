@@ -4,7 +4,8 @@
  * Gunakan sekali untuk update password, lalu hapus file ini
  */
 
-require_once '../koneksi.php';
+require_once __DIR__ . '/../config/database.php';
+
 
 // Password yang ingin di-set
 $password_baru = 'admin123';
